@@ -76,4 +76,4 @@ One of the most significant challenges during development was ensuring data inte
 ## 🤝 Contact
 
 - **Developer:** Hritik Sharma
-- **Links:** [LinkedIn](https://www.linkedin.com/in/hritiksharma0608/) | [Email](mailto:hritiksharma.0608@gmail.com) | [GitHub](https://github.com/hritikbytes)
+- **Links:** [LinkedIn](https://www.linkedin.com/in/hritiksharma0608/) | [Email](https://mail.google.com/mail/?view=cm&fs=1&to=hritiksharma.0608@gmail.com) | [GitHub](https://github.com/hritikbytes)
