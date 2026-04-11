@@ -14,8 +14,6 @@
 | --------------------------------------- | ----------------------------------- |
 | ![Landing Page](./screenshots/home.png) | ![Mobile](./screenshots/mobile.png) |
 
-_(Note: I will manually add the image files to the /screenshots folder; please provide the markdown structure for them.)_
-
 ## 🚀 Key Features
 
 - **Centralized Credential Management:** Engineered a seamless CRUD architecture allowing users to safely create, update, retrieve, and delete sensitive credentials.
@@ -76,4 +74,4 @@ One of the most significant challenges during development was ensuring data inte
 ## 🤝 Contact
 
 - **Developer:** Hritik Sharma
-- **Links:** [LinkedIn](https://www.linkedin.com/in/hritiksharma0608/) | [Email](https://mail.google.com/mail/?view=cm&fs=1&to=hritiksharma.0608@gmail.com) | [GitHub](https://github.com/hritikbytes)
+- **Links:** [LinkedIn](https://www.linkedin.com/in/hritiksharma0608/) | [GitHub](https://github.com/hritikbytes) | **Email:** hritiksharma.0608@gmail.com
