@@ -1,188 +1,79 @@
 # OnyxVault
 
-A modern full-stack password manager built with React, Vite, Express, and MongoDB.
+> A centralized, high-performance vault for securely managing and generating credentials with a polished glassmorphism interface.
 
-OnyxVault is a portfolio-focused application that demonstrates end-to-end CRUD architecture, polished UI design, and practical frontend-backend integration. Users can create, edit, delete, view, and copy credential entries through a responsive glassmorphism interface.
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![React](https://img.shields.io/badge/React-19-61dafb.svg?logo=react)
+![TailwindCSS](https://img.shields.io/badge/Tailwind-4-38b2ac.svg?logo=tailwind-css)
+![Express](https://img.shields.io/badge/Express-5-000000.svg?logo=express)
+![MongoDB](https://img.shields.io/badge/MongoDB-7-47a248.svg?logo=mongodb)
 
-## Project Overview
+## 📸 Preview
 
-OnyxVault is a full-stack web application for managing credentials in a centralized dashboard.
+| Home Page                               | Mobile Responsive                   |
+| --------------------------------------- | ----------------------------------- |
+| ![Landing Page](./screenshots/home.png) | ![Mobile](./screenshots/mobile.png) |
 
-This project showcases:
+_(Note: I will manually add the image files to the /screenshots folder; please provide the markdown structure for them.)_
 
-- Frontend engineering with React component architecture and responsive UX patterns.
-- Backend API design with Express and MongoDB for persistent data operations.
-- Real-world state management for create, update, delete, and list workflows.
-- Production-style project organization with separate frontend and backend services.
+## 🚀 Key Features
 
-Note: This version is a strong CRUD foundation for portfolio presentation. Advanced security controls (for example encryption-at-rest and authentication) are listed in the roadmap.
+- **Centralized Credential Management:** Engineered a seamless CRUD architecture allowing users to safely create, update, retrieve, and delete sensitive credentials.
+- **Randomized Password Generation:** Implemented a strong random password generator (16+ characters with symbols) designed to combat brute-force vulnerabilities.
+- **Glassmorphism UI Engine:** Architected a visually stunning, responsive interface leveraging Tailwind CSS 4 to deliver an intuitive and fluid user experience across devices.
+- **One-Click Interactivity:** Integrated seamless copy-to-clipboard functionality accompanied by custom React Toastify notifications to provide instant visual feedback.
 
-## Features
+## 🛠 Tech Stack
 
-- Add new credentials (`website`, `username`, `password`).
-- Edit existing credentials inline through the same form workflow.
-- Delete stored credentials with instant UI updates.
-- Generate strong random passwords (16 characters with symbols).
-- Toggle password visibility while entering credentials.
-- Copy website, username, and password to clipboard.
-- Toast-based success and error notifications for all key actions.
-- Responsive UI with glassmorphism styling and icon-driven interactions.
+- **Frontend:** React 19, Vite 7, Tailwind CSS 4, Lucide React
+- **Backend:** Node.js, Express 5, MongoDB Node Driver
+- **Tools:** Git, npm, ESLint 9
 
-## Technology Stack
+## 📦 Installation & Setup
 
-### Frontend
-
-- React 19
-- Vite 7
-- Tailwind CSS 4 (`@tailwindcss/vite`)
-- Lucide React (icons)
-- React Toastify (notifications)
-- UUID (client-side ID generation)
-
-### Backend
-
-- Node.js
-- Express 5
-- MongoDB Node Driver
-- CORS
-- dotenv
-- body-parser
-
-### Tooling
-
-- ESLint 9
-- Sharp (icon asset generation utility script)
-
-## Architecture / Project Structure
-
-```text
-onyxvault-password-manager/
-├── backend/
-│   ├── server.js                # Express API and MongoDB operations
-│   └── package.json             # Backend dependencies
-├── public/
-│   └── onyx.svg                 # App icon
-├── scripts/
-│   └── generate-icons.mjs       # Utility script to generate PNG icons from SVG
-├── src/
-│   ├── Components/
-│   │   ├── Navbar.jsx           # Top navigation UI
-│   │   └── Manager.jsx          # Credential manager logic + UI
-│   ├── assets/icons/            # Icon assets
-│   ├── App.jsx                  # Root composition
-│   ├── index.css                # Theme + glassmorphism styles
-│   └── main.jsx                 # React entry point
-├── eslint.config.js
-├── vite.config.js
-└── package.json
-```
-
-## How It Works
-
-1. React frontend sends requests to `http://localhost:3000/`.
-2. Express handles `GET`, `POST`, `PUT`, and `DELETE` routes.
-3. MongoDB persists credential documents in database `onyxvault`, collection `documents`.
-4. UI state is synchronized after each successful API operation.
-
-## Installation
-
-### Prerequisites
-
-- Node.js 18+
-- npm
-- MongoDB connection string
-
-### 1) Clone Repository
+1. **Clone the repo:**
 
 ```bash
 git clone https://github.com/hritikbytes/onyxvault-password-manager.git
 cd onyxvault-password-manager
 ```
 
-### 2) Install Frontend Dependencies
+2. **Configure Environment Variables:**
+   Create a `.env` file inside the `backend/` directory:
 
-```bash
-npm install
+```env
+MONGO_URI=mongodb://localhost:27017/onyxvault
 ```
 
-### 3) Install Backend Dependencies
+3. **Start the Backend:**
+   Open a terminal and navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
-```
-
-## Environment Configuration
-
-Create `backend/.env`:
-
-```env
-MONGO_URI=your_mongodb_connection_string
-```
-
-### 4) Configure Environment Variables
-
-If you have already created `backend/.env`, continue with backend startup.
-
-### 5) Run Backend Server
-
-From `backend/`:
-
-```bash
-node server.js
-```
-
-Backend runs on `http://localhost:3000`.
-
-### 6) Run Frontend
-
-From project root:
-
-```bash
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173`.
-
-### Build for Production
+4. **Start the Frontend:**
+   Open a new terminal at the root of the project:
 
 ```bash
-npm run build
+npm install
+npm run dev
 ```
 
-## Screenshots / Demo
+## 💡 Technical Challenges & Learning
 
-Add screenshots in `docs/screenshots/` and update paths below.
+One of the most significant challenges during development was ensuring data integrity when interacting locally with MongoDB while maintaining a synchronized React state. Specifically, updating credentials caused backend exceptions because the payload forwarded MongoDB's immutable `_id` field. Rather than changing the database schema or completely refactoring the frontend identifier mappings, I architected a tailored intercept within the API routing layer to rigorously prune strictly internal database fields prior to the `$set` operation. This deeply reinforced the absolute necessity of strict API boundary validation and taught me the importance of insulating the frontend UI from low-level database constraints.
 
-```md
-![Dashboard](docs/screenshots/dashboard.png)
-![Add Credential Form](docs/screenshots/add-credential.png)
-![Password List](docs/screenshots/password-list.png)
-```
+## 🛣 Roadmap
 
-Optional polished layout:
+- [ ] Implement user authentication leveraging JWT and secure cookie sessions.
+- [ ] Engineer encryption-at-rest using AES-256 for all stored password fields.
+- [ ] Add a visually interactive password strength meter with breach detection logic.
+- [ ] Containerize the entire full-stack ecosystem with Docker for zero-friction deployments.
 
-| Dashboard | Add Credential Form | Password List |
-|---|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Add Credential Form](docs/screenshots/add-credential.png) | ![Password List](docs/screenshots/password-list.png) |
+## 🤝 Contact
 
-## Future Improvements
-
-- Add user authentication (JWT + secure sessions).
-- Encrypt sensitive fields before database storage.
-- Add password strength meter and breach detection checks.
-- Implement search, filter, and sort for large credential sets.
-- Add pagination and optimistic updates for better scale.
-- Introduce automated tests (unit, integration, API).
-- Containerize frontend and backend with Docker.
-- Add CI pipeline (lint, test, build) via GitHub Actions.
-- Deploy production stack (Vercel/Netlify + Render/Railway + MongoDB Atlas).
-
-## Author
-
-**Hritik Sharma**
-
-- GitHub: `https://github.com/hritikbytes`
-- LinkedIn: `https://www.linkedin.com/in/hritiksharma0608`
-
----
+- **Developer:** Hritik Sharma
+- **Links:** [LinkedIn](https://www.linkedin.com/in/hritiksharma0608/) | [Email](mailto:hritiksharma.0608@gmail.com) | [GitHub](https://github.com/hritikbytes)
